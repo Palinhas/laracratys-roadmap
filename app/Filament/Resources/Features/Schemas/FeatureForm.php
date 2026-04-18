@@ -6,6 +6,7 @@ use App\Enums\Feature\FeatureStatus;
 use App\Enums\Feature\FeatureType;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Slider;
@@ -34,8 +35,34 @@ class FeatureForm
                 ->schema(self::getGeneralTableSchema()),
                Tab::make('Effort & Cost')
                 ->columns(2)
-                ->schema(self::getEffortAndCostSchema()),
-                ]),
+                ->schema(self::getEffortAndCostSchema()),               
+               Tab::make('Milestone') 
+                ->schema([
+                    Repeater::make('milestones')
+                        ->label('Milestones')
+                        ->relationship('milestones')
+                        ->compact()
+                        ->columns(3)
+                        ->minItems(1)
+                        ->maxItems(5)
+                        ->table([
+                            Repeater\TableColumn::make('title'),
+                            Repeater\TableColumn::make('due_date'),
+                            Repeater\TableColumn::make('is_completed'),
+                        ])
+                        ->label('Milestones')
+                        ->nullable()
+                        ->schema([
+                            TextInput::make('title')
+                                ->required(),
+                            DatePicker::make('due_date')
+                                ->required(),
+                            Toggle::make('is_completed')
+                                ->label('Completed')
+                                ->default(false),    
+                        ]),
+                    ]),        
+                ]),               
             ]);
     }
 

@@ -32,7 +32,7 @@ class FeatureFactory extends Factory
                 FeatureType::cases()
             )),
             'description' => $this->faker->paragraph(),
-            'milestones' => null,
+            //'milestones' => null,
             'effort_in_days' => $this->faker->numberBetween(1, 300),
             'priority' => $this->faker->numberBetween(1, 10),
             'cost' => $this->faker->randomFloat(2, 2000, 2000000),

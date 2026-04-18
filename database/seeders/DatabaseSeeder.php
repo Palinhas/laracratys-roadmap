@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
         User::factory()->create([
             'name' => 'Carlos Bicho',
             'email' => 'carlosserranobicho@gmail.com',
+            'is_admin' => true,
         ]);
 
         Feature::factory()->count(50)->create();
